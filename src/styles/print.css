@@ -1,0 +1,177 @@
+/* print.css — Layout cetak presisi A4 untuk Kartu Ujian (8,5 cm x 5,5 cm) dan Dokumen Administrasi Ujian */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #app,
+  #modal-root,
+  #toast-root,
+  .no-print {
+    display: none !important;
+  }
+
+  #print-root,
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 8.5cm);
+    gap: 5mm 6mm;
+    justify-content: center;
+  }
+
+  .print-cards-grid-10 {
+    grid-template-columns: repeat(2, 8.5cm);
+    gap: 2.2mm 6mm;
+  }
+
+  .print-cards-grid-10 .exam-card {
+    height: 5.2cm !important;
+  }
+
+  .print-cards-grid-10 .exam-card-inner {
+    padding: 1.5mm 2.5mm;
+  }
+
+  .print-cards-grid-10 .exam-card-sign-space {
+    height: 3mm;
+  }
+
+  .print-cards-duplex-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+    align-items: center;
+  }
+
+  .print-duplex-pair {
+    display: grid;
+    grid-template-columns: 8.5cm 8.5cm;
+    gap: 0.5mm;
+    padding: 1mm;
+    border: 0.25mm dashed #94a3b8;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .exam-card {
+    box-shadow: none !important;
+    width: 8.5cm !important;
+    height: 5.5cm !important;
+    border: 0.3mm solid #64748b !important;
+    border-radius: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .exam-card-banner,
+  .exam-card-back-title {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Dokumen resmi berkop sekolah (Tata Tertib, Denah, Jadwal, Pengawas, Daftar Hadir) */
+  .print-doc {
+    width: 100%;
+    color: #0f172a;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .print-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid #0f172a;
+    margin-bottom: 14px;
+  }
+
+  .print-kop-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  .print-kop-center {
+    flex: 1;
+    text-align: center;
+  }
+
+  .print-doc-title {
+    text-align: center;
+    margin: 12px 0 14px;
+  }
+  .print-doc-title h2 {
+    font-size: 13pt;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .print-doc-title p {
+    font-size: 10pt;
+    margin: 2px 0 0;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-top: 8px;
+  }
+  .print-table th,
+  .print-table td {
+    border: 1px solid #334155;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  .print-table th {
+    background: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .print-signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-seating-grid {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .print-seat-box {
+    border: 1px solid #334155;
+    padding: 6px;
+    border-radius: 4px;
+    font-size: 8.5pt;
+    min-height: 58px;
+  }
+}

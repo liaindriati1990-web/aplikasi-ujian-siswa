@@ -1,0 +1,41 @@
+/* themes.css — 3 Pilihan Warna Tema Gradien */
+
+:root,
+[data-theme="ocean-indigo"] {
+  --theme-gradient: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #06b6d4 100%);
+  --theme-gradient-horizontal: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #06b6d4 100%);
+  --theme-gradient-soft: linear-gradient(135deg, rgba(29, 78, 216, 0.1) 0%, rgba(6, 182, 212, 0.12) 100%);
+  --theme-primary: #1d4ed8;
+  --theme-primary-hover: #1e40af;
+  --theme-accent: #06b6d4;
+  --theme-soft-bg: #eff6ff;
+  --theme-soft-text: #1e40af;
+  --theme-ring: rgba(37, 99, 235, 0.22);
+  --theme-sidebar-bg: linear-gradient(180deg, #0f172a 0%, #172554 55%, #0e7490 100%);
+}
+
+[data-theme="emerald-teal"] {
+  --theme-gradient: linear-gradient(135deg, #064e3b 0%, #059669 52%, #14b8a6 100%);
+  --theme-gradient-horizontal: linear-gradient(90deg, #065f46 0%, #059669 55%, #14b8a6 100%);
+  --theme-gradient-soft: linear-gradient(135deg, rgba(5, 150, 105, 0.1) 0%, rgba(20, 184, 166, 0.12) 100%);
+  --theme-primary: #059669;
+  --theme-primary-hover: #047857;
+  --theme-accent: #14b8a6;
+  --theme-soft-bg: #ecfdf5;
+  --theme-soft-text: #065f46;
+  --theme-ring: rgba(5, 150, 105, 0.22);
+  --theme-sidebar-bg: linear-gradient(180deg, #022c22 0%, #064e3b 55%, #0f766e 100%);
+}
+
+[data-theme="royal-sunset"] {
+  --theme-gradient: linear-gradient(135deg, #3b0764 0%, #7c3aed 52%, #ec4899 100%);
+  --theme-gradient-horizontal: linear-gradient(90deg, #5b21b6 0%, #7c3aed 55%, #ec4899 100%);
+  --theme-gradient-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(236, 72, 153, 0.12) 100%);
+  --theme-primary: #7c3aed;
+  --theme-primary-hover: #6d28d9;
+  --theme-accent: #ec4899;
+  --theme-soft-bg: #f5f3ff;
+  --theme-soft-text: #5b21b6;
+  --theme-ring: rgba(124, 58, 237, 0.22);
+  --theme-sidebar-bg: linear-gradient(180deg, #2e1065 0%, #4c1d95 55%, #9d174d 100%);
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="ocean-indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>SiapUjian — Administrasi &amp; Cetak Kartu Ujian Sekolah (SD, SMP, SLTA)</title>
+  <meta name="description" content="SiapUjian adalah platform administrasi dan cetak kartu ujian sekolah berbasis web untuk jenjang SD/MI, SMP/MTs, dan SLTA (SMA/MA &amp; SMK/MAK) dengan backend Google Apps Script &amp; Spreadsheet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/themes.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/print.css" media="print" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+  <div id="print-root" class="print-only"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
