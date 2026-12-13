@@ -1,0 +1,10 @@
+{
+  "name": "siapujian",
+  "version": "2.1.0",
+  "private": true,
+  "description": "SiapUjian — Platform Administrasi & Cetak Kartu Ujian Sekolah (SD/MI, SMP/MTs, dan SLTA)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/app.test.mjs"
+  }
+}

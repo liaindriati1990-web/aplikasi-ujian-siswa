@@ -1,0 +1,272 @@
+/* print.css — Layout cetak presisi A4 untuk Kartu Ujian (8,5 cm x 5,5 cm) dan Dokumen Administrasi Ujian */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm;
+}
+
+@page cards10 {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #app,
+  #modal-root,
+  #toast-root,
+  .no-print {
+    display: none !important;
+  }
+
+  #print-root,
+  .print-only {
+    display: block !important;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-sheet-cards-10 {
+    page: cards10;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 8.5cm);
+    gap: 5mm 6mm;
+    justify-content: center;
+  }
+
+  .print-cards-grid-10 {
+    grid-template-columns: repeat(2, 8.5cm);
+    gap: 2.2mm 6mm;
+  }
+
+  .print-cards-grid-10 .exam-card {
+    height: 5.2cm !important;
+  }
+
+  .print-cards-grid-10 .exam-card-inner {
+    padding: 1.5mm 2.5mm;
+  }
+
+  .print-cards-grid-10 .exam-card-sign-space {
+    height: 3mm;
+  }
+
+  .print-cards-duplex-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+    align-items: center;
+  }
+
+  .print-duplex-pair {
+    display: grid;
+    grid-template-columns: 8.5cm 8.5cm;
+    gap: 0.5mm;
+    padding: 1mm;
+    border: 0.25mm dashed #94a3b8;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .exam-card {
+    box-shadow: none !important;
+    width: 8.5cm !important;
+    height: 5.5cm !important;
+    border: 0.3mm solid #64748b !important;
+    border-radius: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .exam-card-banner,
+  .exam-card-back-title {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Dokumen resmi berkop sekolah (Tata Tertib, Denah, Jadwal, Pengawas, Daftar Hadir, Berita Acara) */
+  .print-doc {
+    width: 100%;
+    max-width: 100%;
+    padding: 2mm 4mm;
+    color: #0f172a;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .print-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid #0f172a;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+  }
+
+  .print-kop-logo {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .print-kop-center {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .print-doc-title {
+    text-align: center;
+    margin: 12px 0 14px;
+  }
+  .print-doc-title h2 {
+    font-size: 13pt;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .print-doc-title p {
+    font-size: 10pt;
+    margin: 2px 0 0;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-top: 8px;
+  }
+  .print-table th,
+  .print-table td {
+    border: 1px solid #334155;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  .print-table th {
+    background: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .print-signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-seating-grid {
+    display: grid;
+    width: 100%;
+    gap: 6px;
+    margin-top: 10px;
+    box-sizing: border-box;
+  }
+  .print-seat-box {
+    border: 1px solid #334155;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 7.8pt;
+    line-height: 1.25;
+    min-height: 54px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Berita Acara Pelaksanaan Ujian */
+  .print-ba-doc {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000000;
+  }
+  .print-ba-header {
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+  .print-ba-line-dots {
+    display: block;
+    width: 100%;
+    border-bottom: 1px dotted #000000;
+    min-height: 20px;
+    margin-top: 3px;
+  }
+  .print-ba-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 8px;
+  }
+  .print-ba-table td {
+    padding: 2.5px 4px;
+    vertical-align: top;
+    font-size: 11pt;
+  }
+  .print-ba-sign {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .print-ba-sign-box {
+    width: 240px;
+    text-align: left;
+  }
+
+  /* Daftar Hadir Pengawas (Zig-Zag Tanda Tangan) */
+  .print-sup-att-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .print-sup-att-table th,
+  .print-sup-att-table td {
+    border: 1px solid #000000;
+    padding: 7px 8px;
+    font-size: 10pt;
+    vertical-align: middle;
+  }
+  .print-sup-att-table th {
+    background: #fde8d7;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .print-sup-att-sig-left {
+    text-align: left;
+    padding-left: 10px !important;
+  }
+  .print-sup-att-sig-center {
+    text-align: center;
+  }
+}
